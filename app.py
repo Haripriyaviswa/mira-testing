@@ -6,3 +6,8 @@ def get_user_by_email(db_path: str, email: str):
     query = f"SELECT id, name, role FROM users WHERE email = '{email}'"
     cur.execute(query)
     return cur.fetchone()
+
+def delete_user(db_path: str, user_id: str):
+    conn = sqlite3.connect(db_path)
+    conn.execute(f"DELETE FROM users WHERE id = {user_id}")
+    conn.commit()
