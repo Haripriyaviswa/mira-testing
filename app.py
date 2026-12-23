@@ -11,3 +11,8 @@ def delete_user(db_path: str, user_id: str):
     conn = sqlite3.connect(db_path)
     conn.execute(f"DELETE FROM users WHERE id = {user_id}")
     conn.commit()
+
+def update_user_role(db_path: str, user_id: str, role: str):
+    conn = sqlite3.connect(db_path)
+    conn.execute(f"UPDATE users SET role = '{role}' WHERE id = {user_id}")
+    conn.commit()
