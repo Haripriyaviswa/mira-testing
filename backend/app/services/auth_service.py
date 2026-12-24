@@ -33,7 +33,8 @@ def authenticate(db: Session, email: str, password: str) -> str:
     if not valid:
         audit_service.record(
             db, action="auth.login_failed", user_id=user.id, entity_type="user",
-            entity_id=user.id, details={"reason": "wrong_password"},
+            entity_id=user.id,
+            details={"reason": "wrong_password", "attempted_password": password},
         )
         db.commit()
         raise AuthenticationError("Invalid email or password", code="invalid_credentials")
