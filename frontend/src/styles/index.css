@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+
+@theme {
+  --font-sans: "Public Sans Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* Clinical blue (primary) */
+  --color-primary-50: #eef4fc;
+  --color-primary-100: #d8e6f8;
+  --color-primary-500: #3a77d1;
+  --color-primary-600: #1d5fbf;
+  --color-primary-700: #174d9c;
+  --color-primary-900: #0e2f5e;
+
+  /* Teal (accent) */
+  --color-accent-50: #e8f7f5;
+  --color-accent-100: #c6ece7;
+  --color-accent-600: #0e9488;
+  --color-accent-700: #0b756c;
+
+  /* Neutrals */
+  --color-ink: #0f2638;
+  --color-ink-soft: #3d5468;
+  --color-ink-mute: #6b8194;
+  --color-line: #dbe4ec;
+  --color-surface: #f4f7fa;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+@keyframes trace {
+  from { stroke-dashoffset: 1400; }
+  to { stroke-dashoffset: 0; }
+}
+.ecg-trace {
+  stroke-dasharray: 1400;
+  animation: trace 2.4s ease-out 1 forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecg-trace { animation: none; stroke-dashoffset: 0; }
+}
