@@ -15,6 +15,9 @@ from app.services import audit_service
 
 _USER_LOAD = selectinload(User.roles).selectinload(Role.permissions)
 
+def _escape_like(term: str) -> str:
+    """Escape SQL LIKE wildcards so a search for "a_b" does not match "axb"."""
+    return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 def get_user(db: Session, user_id: int) -> User:
     user = db.scalar(select(User).options(_USER_LOAD).where(User.id == user_id))
@@ -29,8 +32,13 @@ def list_users(
 ) -> tuple[list[User], int]:
     stmt = select(User)
     if search:
-        like = f"%{search.strip().lower()}%"
-        stmt = stmt.where(or_(func.lower(User.email).like(like), func.lower(User.full_name).like(like)))
+        like = f"%{_escape_like(search.strip().lower())}%"
+        stmt = stmt.where(
+            or_(
+                func.lower(User.email).like(like, escape="\\"),
+                func.lower(User.full_name).like(like, escape="\\"),
+            )
+        )
     if is_active is not None:
         stmt = stmt.where(User.is_active == is_active)
     if role_id is not None:
