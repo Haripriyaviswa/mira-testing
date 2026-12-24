@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 
-from app.core.dependencies import DbSession, require_permissions
+from app.core.dependencies import CurrentUserDep, DbSession, require_permissions
 from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.user import UserCreate, UserRead, UserStatusUpdate, UserUpdate
@@ -48,5 +48,5 @@ def update_user(user_id: int, payload: UserUpdate, actor: ManageUser, db: DbSess
 
 
 @router.patch("/{user_id}/status", response_model=UserRead)
-def update_user_status(user_id: int, payload: UserStatusUpdate, actor: ManageUser, db: DbSession) -> User:
+def update_user_status(user_id: int, payload: UserStatusUpdate, actor: CurrentUserDep, db: DbSession) -> User:
     return user_service.set_user_status(db, actor, user_id, payload.is_active)
