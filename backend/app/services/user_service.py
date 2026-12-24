@@ -37,7 +37,7 @@ def list_users(
         stmt = stmt.where(User.id.in_(select(user_roles.c.user_id).where(user_roles.c.role_id == role_id)))
     total = db.scalar(select(func.count()).select_from(stmt.subquery())) or 0
     rows = db.scalars(
-        stmt.options(_USER_LOAD).order_by(User.id).offset((page - 1) * page_size).limit(page_size)
+        stmt.options(_USER_LOAD).order_by(User.created_at.desc(), User.id.desc()).offset((page - 1) * page_size).limit(page_size)
     ).all()
     return list(rows), total
 
